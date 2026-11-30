@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart | Pahiyum Petals & Co.</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Georgia, serif;
+        }
+
+        body {
+            background: #fffafd;
+            color: #59434b;
+        }
+
+        header {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            color: #b65f7b;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        header a {
+            color: #754454;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .page-title {
+            text-align: center;
+            padding: 55px 20px 30px;
+        }
+
+        .page-title h1 {
+            color: #754454;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .page-title p {
+            color: #94717d;
+        }
+
+        .cart-container {
+            max-width: 1000px;
+            margin: 20px auto 80px;
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 15px rgba(120,60,80,0.08);
+        }
+
+        .cart-item img {
+            width: 110px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-info h3 {
+            color: #754454;
+            margin-bottom: 8px;
+        }
+
+        .item-price {
+            color: #b65f7b;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .quantity {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quantity button {
+            width: 30px;
+            height: 30px;
+            border: none;
+            border-radius: 50%;
+            background: #f6dce5;
+            color: #754454;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        .remove-btn {
+            background: #fff0f3;
+            color: #b65f7b;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .remove-btn:hover {
+            background: #f5d4df;
+        }
+
+        .summary {
+            background: #faeaf0;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: right;
+        }
+
+        .summary h2 {
+            color: #754454;
+            margin-bottom: 15px;
+        }
+
+        .summary p {
+            margin-bottom: 10px;
+            color: #94717d;
+        }
+
+        .checkout-btn {
+            display: inline-block;
+            background: #c76d8c;
+            color: white;
+            padding: 13px 28px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 12px;
+            font-size: 15px;
+        }
+
+        .checkout-btn:hover {
+            background: #a94f70;
+        }
+
+        .continue-btn {
+            display: inline-block;
+            color: #b65f7b;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+
+        .empty-cart {
+            text-align: center;
+            background: white;
+            padding: 55px 20px;
+            border-radius: 15px;
+        }
+
+        .empty-cart h2 {
+            color: #754454;
+            margin-bottom: 15px;
+        }
+
+        .empty-cart p {
+            color: #94717d;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            background: #754454;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .cart-item {
+                flex-wrap: wrap;
+            }
+
+            .cart-item img {
+                width: 85px;
+                height: 85px;
+            }
+
+            .remove-btn {
+                margin-left: auto;
+            }
+
+            .page-title h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌸 Pahiyum Petals & Co.</div>
+    <a href="Pahiyum main page.html">← Continue Shopping</a>
+</header>
+
+<section class="page-title">
+    <h1>My Shopping Cart 🛒</h1>
+    <p>Your beautiful flowers are waiting for you!</p>
+</section>
+
+<main class="cart-container">
+
+    <div id="cartItems"></div>
+
+    <div id="cartSummary" class="summary" style="display:none;">
+        <h2>Order Summary</h2>
+
+        <p id="totalItems">Items: 0</p>
+        <h2 id="totalPrice">Total: ₱0</h2>
+
+        <button class="checkout-btn" onclick="checkout()">
+            Proceed to Checkout
+        </button>
+    </div>
+
+    <a href="Pahiyum main page.html" class="continue-btn">
+        ← Continue Shopping
+    </a>
+
+</main>
+
+<footer>
+    <h3>🌸 Pahiyum Petals & Co.</h3>
+    <p>Where Every Petal Tells a Story</p>
+    <p>© 2026 Pahiyum Petals & Co.</p>
+</footer>
+
+<script>
+
+    let cart = JSON.parse(localStorage.getItem("pahiyumCart")) || [];
+
+    function saveCart() {
+        localStorage.setItem("pahiyumCart", JSON.stringify(cart));
+    }
+
+    function displayCart() {
+
+        const cartItems = document.getElementById("cartItems");
+        const summary = document.getElementById("cartSummary");
+
+        cartItems.innerHTML = "";
+
+        if (cart.length === 0) {
+
+            summary.style.display = "none";
+
+            cartItems.innerHTML = `
+                <div class="empty-cart">
+                    <h2>Your cart is empty 🌷</h2>
+                    <p>You haven't added any flowers yet.</p>
+                    <a href="Pahiyum main page.html" class="checkout-btn">
+                        Explore Flowers
+                    </a>
+                </div>
+            `;
+
+            return;
+        }
+
+        summary.style.display = "block";
+
+        let total = 0;
+        let totalQuantity = 0;
+
+        cart.forEach((item, index) => {
+
+            const quantity = Number(item.quantity) || 1;
+            const price = Number(item.price) || 0;
+
+            total += price * quantity;
+            totalQuantity += quantity;
+
+            cartItems.innerHTML += `
+                <div class="cart-item">
+
+                    <img src="${item.image || 'images/flowers.jpg'}"
+                         alt="${item.name}">
+
+                    <div class="item-info">
+
+                        <h3>${item.name}</h3>
+
+                        <p class="item-price">
+                            ₱${price.toLocaleString("en-PH")}
+                        </p>
+
+                        <div class="quantity">
+
+                            <button onclick="changeQuantity(${index}, -1)">
+                                -
+                            </button>
+
+                            <span>${quantity}</span>
+
+                            <button onclick="changeQuantity(${index}, 1)">
+                                +
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <button class="remove-btn"
+                            onclick="removeItem(${index})">
+                        Remove
+                    </button>
+
+                </div>
+            `;
+        });
+
+        document.getElementById("totalItems").textContent =
+            "Total Items: " + totalQuantity;
+
+        document.getElementById("totalPrice").textContent =
+            "Total: ₱" + total.toLocaleString("en-PH");
+    }
+
+    function changeQuantity(index, amount) {
+
+        cart[index].quantity = (Number(cart[index].quantity) || 1) + amount;
+
+        if (cart[index].quantity <= 0) {
+            removeItem(index);
+            return;
+        }
+
+        saveCart();
+        displayCart();
+    }
+
+    function removeItem(index) {
+
+        const confirmRemove = confirm(
+            "Are you sure you want to remove this flower?"
+        );
+
+        if (confirmRemove) {
+            cart.splice(index, 1);
+            saveCart();
+            displayCart();
+        }
+    }
+
+    function checkout() {
+        alert("Thank you for shopping at Pahiyum Petals & Co.! 🌸\n\nOur checkout system will be available soon.");
+    }
+
+    displayCart();
+
+</script>
+
+</body>
+</html>
