@@ -1,0 +1,863 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Pahiyum Petals & Co.</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Georgia, serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #fffafd;
+            color: #59434b;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            background: #fff;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            color: #b65f7b;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #754454;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #c76d8c;
+        }
+
+        .cart {
+            background: #c76d8c;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+        }
+
+        .logout {
+            background: #754454;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 25px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .logout:hover {
+            background: #a94f70;
+        }
+
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 570px;
+            display: flex;
+            align-items: center;
+            padding: 70px 9%;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(255,245,248,0.95),
+                    rgba(255,245,248,0.65),
+                    rgba(255,245,248,0.1)
+                ),
+                url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1600");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 520px;
+        }
+
+        .hero-content p {
+            color: #a65c76;
+            font-size: 16px;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .hero-content h1 {
+            font-size: 54px;
+            line-height: 1.15;
+            color: #754454;
+            margin-bottom: 20px;
+        }
+
+        .hero-content .description {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #755b65;
+            margin-bottom: 30px;
+            letter-spacing: 0;
+        }
+
+        .shop-button {
+            display: inline-block;
+            background: #c76d8c;
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .shop-button:hover {
+            background: #a94f70;
+            transform: translateY(-3px);
+        }
+
+        /* INTRODUCTION */
+
+        .intro {
+            text-align: center;
+            padding: 75px 20px 45px;
+        }
+
+        .intro h2 {
+            color: #754454;
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .intro p {
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.8;
+            color: #94717d;
+        }
+
+        /* CATEGORIES */
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 20px 20px 50px;
+        }
+
+        .category-btn {
+            border: 1px solid #dca9ba;
+            background: white;
+            color: #a65c76;
+            padding: 11px 22px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: #c76d8c;
+            color: white;
+        }
+
+        /* PRODUCTS */
+
+        .products-section {
+            padding: 30px 7% 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #754454;
+            font-size: 32px;
+            margin-bottom: 40px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(120,60,80,0.09);
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 22px;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            color: #754454;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .product-info p {
+            color: #94717d;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            color: #b65f7b;
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 17px;
+        }
+
+        .add-btn {
+            background: #c76d8c;
+            color: white;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: #a94f70;
+        }
+
+        .no-products {
+            display: none;
+            text-align: center;
+            color: #94717d;
+            grid-column: 1 / -1;
+            padding: 30px;
+        }
+
+        /* ABOUT BANNER */
+
+        .about-banner {
+            background: #faeaf0;
+            text-align: center;
+            padding: 75px 20px;
+        }
+
+        .about-banner h2 {
+            color: #754454;
+            font-size: 32px;
+            margin-bottom: 18px;
+        }
+
+        .about-banner p {
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.8;
+            color: #94717d;
+        }
+
+        /* CONTACT */
+
+        .contact {
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .contact h2 {
+            color: #754454;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .contact p {
+            color: #94717d;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #754454;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            line-height: 1.8;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #754454;
+            color: white;
+            padding: 15px 22px;
+            border-radius: 10px;
+            display: none;
+            z-index: 200;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media (max-width: 850px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-content h1 {
+                font-size: 43px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav a {
+                font-size: 13px;
+            }
+
+            .hero {
+                min-height: 480px;
+                padding: 45px 7%;
+            }
+
+            .hero-content h1 {
+                font-size: 38px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-card img {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+        <div class="logo">🌸 Pahiyum Petals & Co.</div>
+
+        
+        <nav>
+            <a href="Cart page.html" class="cart">
+            🛒 Cart (<span id="cartCount">0</span>)
+            </a>
+
+            <a href="Login page.html" class="logout"
+            onclick="return confirm('Are you sure you want to log out?')">
+            Log Out
+            </a>
+        </nav>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+
+            <p>WELCOME TO PAHIYUM PETALS & CO.</p>
+
+            <h1>Flowers That Speak From The Heart.</h1>
+
+            <div class="description">
+                Beautiful flowers, thoughtfully arranged.
+                Make every celebration special with our
+                carefully crafted floral arrangements.
+            </div>
+
+            <a href="#shop" class="shop-button">
+                Explore Our Flowers
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="intro">
+        <h2>Let Every Moment Bloom</h2>
+
+        <p>
+            At Pahiyum Petals & Co., we believe that every flower
+            carries a beautiful message. Whether it's love,
+            appreciation, celebration, or comfort, we help you
+            express your feelings through flowers.
+        </p>
+    </section>
+
+
+    <!-- PRODUCT CATEGORIES -->
+
+    <div class="categories">
+
+        <button class="category-btn active"
+                onclick="filterProducts('all', this)">
+            All Flowers
+        </button>
+
+        <button class="category-btn"
+                onclick="filterProducts('romance', this)">
+            Romance
+        </button>
+
+        <button class="category-btn"
+                onclick="filterProducts('birthday', this)">
+            Birthday
+        </button>
+
+        <button class="category-btn"
+                onclick="filterProducts('bouquet', this)">
+            Bouquets
+        </button>
+
+    </div>
+
+    <section class="products-section" id="shop">
+
+        <h2 class="section-title">Our Featured Flowers 🌷</h2>
+
+        <div class="product-grid" id="productGrid">
+
+            <div class="product-card" data-category="birthday">
+
+                <img
+                    src="2 sunflower mini.jpg"
+                    alt="Sunflower"
+                >
+
+                <div class="product-info">
+                    <h3>Pahiyum ni Higugma (mini)</h3>
+                    <p>sunflower, sandigo (yellow fillers), song of india</p>
+                    <div class="price">₱399.00</div>
+
+                    <button class="add-btn"
+                        onclick="addToCart('Higugma',399.00,'2 sunflower mini.jpg')">
+                        Add to Cart
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="product-card" data-category="birthday">
+
+                <img
+                    src="Miduim sunflower.jpg"
+                    alt="Sunflower 2"
+                >
+
+                <div class="product-info">
+                    <h3>Pahiyum ni Kanunay</h3>
+                    <p>sunflower, sandigo (yellow fillers)</p>
+                    <div class="price">₱499.00</div>
+
+                    <button class="add-btn"
+                            onclick="addToCart('Kanunay', 499.00, 'Miduim sunflower.jpg')">
+                        Add to Cart
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="product-card" data-category="romance bouquet">
+
+                <img
+                    src="Pinangga.jpg"
+                    alt="Roses"
+                >
+
+                <div class="product-info">
+                    <h3>Pahiyum ni Pinangga</h3>
+                    <p>roses (1 dozen), baby's breath</p>
+                    <div class="price">₱699.00</div>
+
+                    <button class="add-btn"
+                            onclick="addToCart('Pinangga', 699,'Pinangga.jpg')">
+                        Add to Cart
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="product-card" data-category="romance bouquet">
+
+                <img
+                    src="Kalipay best seller.jpg"
+                    alt="carnation"
+                >
+
+                <div class="product-info">
+                    <h3>Pahiyum sa Kalipay (best seller)</h3>
+                    <p>10 carnation (1 dozen), misty, million star, (more imported fillers)</p>
+                    <div class="price">₱1,299.00</div>
+
+                    <button class="add-btn"
+                            onclick="addToCart('Kalipay', 1299.00,'Kalipay best seller.jpg')">
+                        Add to Cart
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="product-card" data-category="romance bouquet">
+
+                <img
+                    src="Kalipay.jpg"
+                    alt="carnation"
+                >
+
+                <div class="product-info">
+                    <h3>Pahiyum sa Kalipay (best seller)</h3>
+                    <p>10 carnation (1 dozen), misty, million star, (same flower diffrent design)</p>
+                    <div class="price">₱1,299.00</div>
+
+                    <button class="add-btn"
+                            onclick="addToCart('Kalipay', 1299.00,'Kalipay.jpg')">
+                        Add to Cart
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="product-card" data-category="birthday">
+
+                <img
+                    src="Sunflower 5pcs.jpg"
+                    alt="Sunflower"
+                >
+
+                <div class="product-info">
+                    <h3>Pahiyum ni Pinili</h3>
+                    <p>sunflower (5pcs), solidago (yellow fillers)</p>
+                    <div class="price">₱1,399.00</div>
+
+                    <button class="add-btn"
+                            onclick="addToCart('Pinili', 1399.00,'Sunflower 5pcs.jpg')">
+                        Add to Cart
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="product-card" data-category="romance bouquet">
+            <img
+                src="Inampingan.jpg"
+                alt="Pahiyum ni Inampingan"
+            >
+
+            <div class="product-info">
+                    <h3>Pahiyum ni Inampingan</h3>
+                    <p>10 carnation (1 dozen), Lily, Eucalyptus, Million star, and more imported fillers</p>
+                    <div class="price">₱1,599.00</div>
+
+                    <button class="add-btn"
+                            onclick="addToCart('Pahiyum ni Inampingan', 1599,'Inampingan.jpg')">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="birthday">
+                <img
+                    src="Higugma Best seller.jpg"
+                    alt="Pahiyum ni Higugma Best Seller"
+                >
+
+                <div class="product-info">
+                    <h3>Pahiyum ni Higugma (Best Seller)</h3>
+                    <p>sunflower, saldigo (yellow fillers), song of india</p>
+                    <div class="price">₱599.00</div>
+
+                    <button class="add-btn"
+                            onclick="addToCart('Pahiyum ni Higugma (Best Seller)', 599,'Higugma Best seller.jpg')">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="birthday">
+                <img
+                    src="Higugma.jpg"
+                    alt="Pahiyum ni Higugma Best Seller Different Design"
+                >
+
+                <div class="product-info">
+                    <h3>Pahiyum ni Higugma (Best Seller)</h3>
+                    <p>sunflower, saldigo (same flower, different design), song of india</p>
+                    <div class="price">₱599.00</div>
+
+                <button class="add-btn"
+                        onclick="addToCart('Pahiyum ni Higugma (Best Seller - Different Design)', 599,'Higugma.jpg')">
+                    Add to Cart
+                </button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="romance bouquet">
+                <img
+                    src="Putli.jpg"
+                    alt="Pahiyum ni Putli"
+                >
+
+                <div class="product-info">
+                    <h3>Pahiyum ni Putli</h3>
+                    <p>carnation (half dozen), million star, eucalyptus, and more imported fillers</p>
+                    <div class="price">₱799.00</div>
+
+                <button class="add-btn"
+                        onclick="addToCart('Pahiyum ni Putli', 799,'Putli.jpg')">
+                    Add to Cart
+                </button>
+                </div>
+            </div>
+
+
+            <p class="no-products" id="noProducts">
+                No flowers found in this category.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section class="about-banner" id="about">
+
+        <h2>Our Story 🌸</h2>
+
+        <p>
+            Pahiyum Petals & Co. is inspired by the beauty of
+            family, love, and meaningful connections.
+            We aim to bring happiness through flowers while
+            valuing quality, creativity, excellent service,
+            and environmentally conscious choices.
+            Every arrangement is made with care.
+        </p>
+
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section class="contact" id="contact">
+
+        <h2>Let's Make Someone Smile!</h2>
+
+        <p>
+            Have questions or want a customized bouquet?
+            We'd love to hear from you.
+        </p>
+
+        <p>
+            Email: pahiyumpetals@gmail.com
+        </p>
+
+        <p>
+            Facebook: Pahiyum Petals & Co.
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <h3>🌸 Pahiyum Petals & Co.</h3>
+
+        <p>Where Every Petal Tells a Story</p>
+
+        <p>© 2026 Pahiyum Petals & Co. All Rights Reserved.</p>
+    </footer>
+
+
+    <div id="toast"></div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        let cart = JSON.parse(localStorage.getItem("pahiyumCart")) || [];
+
+function addToCart(name, price, image) {
+
+    const existingItem = cart.find(item => item.name === name);
+
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            image: image,
+            quantity: 1
+        });
+    }
+
+    localStorage.setItem("pahiyumCart", JSON.stringify(cart));
+
+    updateCartCount();
+
+    showToast(name + " added to your cart! 🌸");
+}
+
+function updateCartCount() {
+    const count = cart.reduce(
+        (total, item) => total + item.quantity, 0
+    );
+
+    document.getElementById("cartCount").textContent = count;
+}
+
+updateCartCount();
+
+        // SHOW CART
+
+        function showCart() {
+
+            if (cart.length === 0) {
+                alert("Your cart is currently empty.");
+                return;
+            }
+
+            let total = 0;
+            let cartDetails = "YOUR FLOWER CART 🌷\n\n";
+
+            cart.forEach(function(item, index) {
+
+                cartDetails +=
+                    (index + 1) + ". " +
+                    item.name + " - ₱" + item.price + "\n";
+
+                total += item.price;
+            });
+
+            cartDetails += "\nTotal: ₱" + total;
+
+            alert(cartDetails);
+        }
+
+
+        // FILTER PRODUCTS
+
+        function filterProducts(category, button) {
+
+            const products =
+                document.querySelectorAll(".product-card");
+
+            const buttons =
+                document.querySelectorAll(".category-btn");
+
+            let visibleCount = 0;
+
+            buttons.forEach(function(btn) {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            products.forEach(function(product) {
+
+                const categories =
+                    product.dataset.category.split(" ");
+
+                if (
+                    category === "all" ||
+                    categories.includes(category)
+                ) {
+                    product.style.display = "block";
+                    visibleCount++;
+                } else {
+                    product.style.display = "none";
+                }
+
+            });
+
+            document.getElementById("noProducts").style.display =
+                visibleCount === 0 ? "block" : "none";
+        }
+
+
+        // NOTIFICATION
+
+        function showToast(message) {
+
+            const toast = document.getElementById("toast");
+
+            toast.textContent = message;
+            toast.style.display = "block";
+
+            setTimeout(function() {
+                toast.style.display = "none";
+            }, 2500);
+        }
+
+    </script>
+
+</body>
+</html>

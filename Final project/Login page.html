@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pahiyum Petals & Co. | Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background:
+                linear-gradient(rgba(255,245,242,.55), rgba(255,245,242,.55)),
+                url("Payihum\ background\ pic.jpg");
+            background-size: cover;
+            background-position: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(255,255,255,.94);
+            padding: 45px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 45px rgba(80,40,50,.18);
+            text-align: center;
+        }
+
+        .flower-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .logo {
+            font-size: 29px;
+            color: #a85e72;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: #b78a92;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            font-size: 25px;
+            color: #59434a;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            font-size: 13px;
+            color: #927d83;
+            margin-bottom: 28px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #76535e;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #e8cbd1;
+            border-radius: 9px;
+            outline: none;
+            background: #fffafb;
+            font-size: 14px;
+        }
+
+        .input-group input:focus {
+            border-color: #bd788c;
+            box-shadow: 0 0 5px rgba(189,120,140,.2);
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 65px;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #a85e72;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            margin: 5px 0 25px;
+            color: #806b72;
+        }
+
+        .options a, .register a {
+            color: #ad647a;
+            text-decoration: none;
+        }
+
+        .options a:hover, .register a:hover {
+            text-decoration: underline;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #b96f84;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .login-button:hover {
+            background: #99576b;
+            transform: translateY(-2px);
+        }
+
+        #message {
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        .register {
+            margin-top: 25px;
+            color: #806b72;
+            font-size: 13px;
+        }
+
+        .footer {
+            margin-top: 28px;
+            font-size: 11px;
+            color: #b3979e;
+        }
+
+        @media(max-width: 480px) {
+            .login-container {
+                padding: 35px 25px;
+            }
+
+            .logo {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="flower-icon">🌸</div>
+
+        <h1 class="logo">Pahiyum</h1>
+        <p class="subtitle">PETALS & CO.</p>
+
+        <h2>Welcome Back!</h2>
+
+        <p class="description">
+            Sign in and let your beautiful moments bloom.
+        </p>
+
+        <form id="loginForm">
+
+            <div class="input-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+
+                <div class="password-box">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required>
+
+                    <button
+                        type="button"
+                        class="show-password"
+                        onclick="togglePassword()">
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <div class="options">
+
+                <label class="remember">
+                    <input type="checkbox">
+                    Remember me
+                </label>
+
+                <a href="Forgot password page.html">
+                    Forgot Password?
+                </a>
+
+            </div>
+
+            <button type="submit" class="login-button">
+                Login 🌷
+            </button>
+
+            <p id="message"></p>
+
+        </form>
+
+        <p class="register">
+            Don't have an account?
+            <a href="Sign-up page.html">Create Account</a>
+        </p>
+
+        <p class="footer">
+            © 2026 Pahiyum Petals & Co.<br>
+            Made with love, just like our flowers.
+        </p>
+
+    </div>
+
+    <script>
+        // Show or hide password
+        function togglePassword() {
+            const password = document.getElementById("password");
+            const button = document.querySelector(".show-password");
+
+            if (password.type === "password") {
+                password.type = "text";
+                button.textContent = "Hide";
+            } else {
+                password.type = "password";
+                button.textContent = "Show";
+            }
+        }
+
+        // Login validation
+        document.getElementById("loginForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            const message = document.getElementById("message");
+
+            // Sample account for demonstration
+            if (email === "demo@pahiyum.com" && password === "flower123") {
+
+            message.style.color = "green";
+            message.textContent = "Login successful! Redirecting...";
+
+            setTimeout(function() {
+            window.location.href = "Pahiyum main page.html";
+            }, 1000);
+
+            } else {
+
+            message.style.color = "red";
+            message.textContent = "Incorrect email or password!";
+            }
+        });
+    </script>
+
+</body>
+</html>
